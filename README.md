@@ -19,3 +19,4 @@ The minimum viable product consists of a Bash script that adds a blank line to `
 * Shell Commands & Built-ins: bash, echo, git config, git add, git commit, git push, chmod
 * Version Control Platform: GitHub 
 * System Design: draw.io flowchart
+
