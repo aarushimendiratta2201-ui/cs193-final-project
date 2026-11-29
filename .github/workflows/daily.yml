@@ -1,0 +1,33 @@
+name: Daily GitHub Update
+
+on:
+  schedule:
+    # Runs at 11 PM daily to ensure a commit is logged before midnight
+    - cron: '0 23 * * *'
+  # Allows manual triggering from the GitHub Actions tab for the demo
+  workflow_dispatch:
+
+jobs:
+  auto-commit:
+    runs-on: ubuntu-latest
+    # Explicitly grant write access so the bot can push commits back to main
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run update script
+        run: |
+          chmod +x src/update.sh
+          ./src/update.sh
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add README.md
+          # '|| exit 0' prevents the workflow from failing if no changes were detected
+          git commit -m "chore: daily whitespace update [skip ci]" || exit 0
+          git push
