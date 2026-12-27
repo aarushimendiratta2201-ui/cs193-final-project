@@ -24,3 +24,4 @@ To clone and run this project locally in a fresh terminal:
    git clone https://github.com/aarushimendiratta2201-ui/cs193-final-project.git
    cd cs193-final-project
 ```
+
